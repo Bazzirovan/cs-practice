@@ -75,6 +75,13 @@ def main():
         fig.savefig(charts / filename, dpi=120)
         plt.close(fig)
 
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4), layout="constrained")
+    plot_library(axes[0])
+    plot_courses(axes[1])
+    fig.suptitle("Данные студенческого кампуса")
+    fig.savefig(charts / "05_two_panels.png", dpi=120)
+    plt.close(fig)
+
 
 if __name__ == "__main__":
     main()
