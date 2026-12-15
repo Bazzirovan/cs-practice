@@ -1,6 +1,6 @@
 import numpy as np
 
-from charts import plot_categories, plot_releases
+from charts import plot_categories, plot_distribution, plot_releases, plot_stars_and_points
 from load_data import PROJECT_DIR, load_maps
 
 
@@ -99,6 +99,8 @@ def main():
     chart_folder.mkdir(exist_ok=True)
     plot_releases(yearly_counts, chart_folder)
     plot_categories(category_averages, chart_folder)
+    plot_distribution(maps, chart_folder)
+    plot_stars_and_points(maps, chart_folder)
 
 
 if __name__ == "__main__":
