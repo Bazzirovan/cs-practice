@@ -1,3 +1,5 @@
+import numpy as np
+
 from load_data import PROJECT_DIR, load_maps
 
 
@@ -62,12 +64,30 @@ def summary(maps, categories, average_by_category, yearly_counts):
     return "\n".join(lines)
 
 
+def numpy_summary(maps):
+    values = np.array([game_map["points"] for game_map in maps])
+    table = np.array([(game_map["stars"], game_map["points"]) for game_map in maps])
+    average = values.mean()
+    mask = values > average
+    above_average = values[mask]
+    return "\n".join([
+        "NumPy",
+        f"Форма массива очков: {values.shape}",
+        f"Среднее: {average:.2f}. Максимум: {values.max()}.",
+        f"Карт с наградой строго выше среднего: {above_average.size}",
+        f"Форма таблицы «звёзды, очки»: {table.shape}",
+        "Первые три строки и два столбца:",
+        str(table[:3, :2]),
+    ])
+
+
 def main():
     maps = load_maps()
     category_points = points_by_category(maps)
     category_averages = {category: mean(points) for category, points in category_points.items()}
     yearly_counts = releases_by_year(maps)
     report = summary(maps, category_points, category_averages, yearly_counts)
+    report += "\n\n" + numpy_summary(maps)
 
     output = PROJECT_DIR / "results" / "answers.txt"
     output.parent.mkdir(exist_ok=True)
